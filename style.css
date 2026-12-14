@@ -1,0 +1,311 @@
+:root {
+  --ground: #eef2f0;
+  --ink: #10243e;
+  --muted: #4b5c6e;
+  --rule: #c5d0d3;
+  --signal: #d61f4d;
+
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --text: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --date-col: 9.5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-thickness: 3px; }
+a:focus-visible,
+.skip:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: .5rem .9rem;
+  background: var(--ink);
+  color: var(--ground);
+  font-family: var(--display);
+  z-index: 10;
+}
+.skip:focus { top: 1rem; }
+
+/* Page frame: a fixed rail on the left, the reading column on the right */
+.page {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 44rem);
+  column-gap: 5rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 3rem 2rem 6rem;
+}
+
+.rail {
+  position: sticky;
+  top: 3rem;
+  align-self: start;
+  font-family: var(--display);
+}
+.wordmark {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.rail ul { list-style: none; margin: 2rem 0 0; padding: 0; }
+.rail li { margin: 0; }
+.rail nav a {
+  display: block;
+  padding: .3rem 0;
+  font-size: .98rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+}
+.rail nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.rail-links { margin: 2rem 0 0; font-size: .98rem; font-weight: 500; }
+
+main { min-width: 0; }
+
+/* Hero: the name sits inside a detection box that draws itself once */
+.hero { padding-top: 2.5rem; }
+
+.detect {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 2.5rem;
+  padding: clamp(1rem, 3vw, 1.75rem) clamp(1.1rem, 3.5vw, 2.25rem);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 9vw, 5.75rem);
+  line-height: .98;
+  letter-spacing: -0.035em;
+}
+.detect::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--signal);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--signal), var(--signal)) top left / 11px 11px no-repeat,
+    linear-gradient(var(--signal), var(--signal)) top right / 11px 11px no-repeat,
+    linear-gradient(var(--signal), var(--signal)) bottom left / 11px 11px no-repeat,
+    linear-gradient(var(--signal), var(--signal)) bottom right / 11px 11px no-repeat;
+  background-origin: border-box;
+  animation: draw-box 1s cubic-bezier(.65, 0, .25, 1) both;
+}
+.detect-tag {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-left: -2px;
+  padding: .2rem .7rem .25rem;
+  background: var(--signal);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
+  animation: show-tag .3s ease-out .85s both;
+}
+
+@keyframes draw-box {
+  from { clip-path: inset(0 100% 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes show-tag {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.lede {
+  max-width: 36rem;
+  margin: 0 0 1rem;
+  font-size: 1.45rem;
+  line-height: 1.45;
+  font-weight: 400;
+}
+.lede-2 { max-width: 36rem; margin: 0 0 2.5rem; color: var(--muted); }
+
+.facts { margin: 0; }
+.facts > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  padding: .7rem 0;
+  border-top: 1px solid var(--rule);
+}
+.facts > div:last-child { border-bottom: 1px solid var(--rule); }
+.facts dt {
+  font-family: var(--display);
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding-top: .15rem;
+}
+.facts dd { margin: 0; }
+
+/* Sections */
+section { margin-top: 5rem; }
+.hero { margin-top: 0; }
+
+h2 {
+  margin: 0 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+h3 {
+  margin: 0 0 .25rem;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+h3.sub {
+  margin: 2.5rem 0 .75rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+p { margin: 0 0 .9rem; }
+
+.role { color: var(--muted); }
+
+.when {
+  font-family: var(--display);
+  font-size: .88rem;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Research */
+.pub p:last-child { margin-bottom: 0; }
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pubs > li { padding: 1rem 0; border-top: 1px solid var(--rule); }
+.pubs > li:last-child { border-bottom: 1px solid var(--rule); }
+.cite { margin-bottom: .5rem; }
+.cite cite { font-style: italic; }
+.pubs p:last-child { margin-bottom: 0; color: var(--muted); }
+
+/* Timelines: the marker echoes the detection box */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.entry {
+  display: grid;
+  grid-template-columns: var(--date-col) minmax(0, 1fr);
+  column-gap: 1.5rem;
+}
+.entry > .when { margin: .3rem 0 0; }
+.entry > div {
+  position: relative;
+  padding: 0 0 2.25rem 1.75rem;
+  border-left: 1px solid var(--rule);
+}
+.entry:last-child > div { padding-bottom: 0; border-left-color: transparent; }
+.entry > div::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: .45rem;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--signal);
+  background: var(--ground);
+}
+.entry ul:not(.plain) { margin: .75rem 0 0; padding-left: 1.1rem; }
+.entry ul:not(.plain) li { margin-bottom: .5rem; padding-left: .2rem; }
+.entry ul:not(.plain) li::marker { color: var(--signal); }
+.entry .plain { margin-top: .75rem; }
+
+/* Dated lists */
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain > li {
+  display: grid;
+  grid-template-columns: var(--date-col) minmax(0, 1fr);
+  column-gap: 1.5rem;
+  padding: .6rem 0;
+  border-top: 1px solid var(--rule);
+}
+.plain > li:last-child { border-bottom: 1px solid var(--rule); }
+.plain > li .when { padding-top: .12rem; }
+.entry .plain > li { grid-template-columns: 9.25rem minmax(0, 1fr); column-gap: 1rem; }
+
+footer {
+  margin-top: 5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+/* Narrow screens: the rail becomes a header and dates stack above text */
+@media (max-width: 62rem) {
+  .page { display: block; padding: 1.5rem 1.25rem 4rem; }
+  .rail { position: static; margin-bottom: 1.5rem; }
+  .rail ul { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; margin-top: .75rem; }
+  .rail-links { margin-top: .5rem; }
+  .hero { padding-top: 1.5rem; }
+}
+@media (max-width: 40rem) {
+  body { font-size: 1.0625rem; }
+  .lede { font-size: 1.25rem; }
+  .facts > div { grid-template-columns: 1fr; gap: 0; }
+  .entry { display: block; }
+  .entry > .when { margin: 0 0 .25rem; }
+  .entry > div { padding-left: 1.25rem; margin-left: 5px; }
+  .plain > li,
+  .entry .plain > li { display: block; }
+  section { margin-top: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .detect::before, .detect-tag { animation: none; }
+}
+
+@media print {
+  :root { --ground: #fff; }
+  body { font-size: 10.5pt; line-height: 1.45; }
+  .page { display: block; padding: 0; max-width: none; }
+  .rail { position: static; margin-bottom: 1rem; }
+  .rail nav, .skip { display: none; }
+  .detect::before, .detect-tag { animation: none; }
+  .detect { font-size: 30pt; }
+  section { margin-top: 1.5rem; break-inside: auto; }
+  .entry, .pubs > li, .plain > li { break-inside: avoid; }
+  a { text-decoration: none; }
+  .rail-links a::after, footer a::after { content: " (" attr(href) ")"; font-size: 9pt; }
+}
